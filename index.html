@@ -433,7 +433,7 @@ R.forEach(function(r){
   });
 });
 var items=Object.keys(ING).map(function(k){return ING[k];})
-  .sort(function(a,b){return a.name.localeCompare(b.name,"hu");});
+  .sort(function(a,b){return (b.order.length-a.order.length)||a.name.localeCompare(b.name,"hu");}); /* legtöbb receptben szereplő elöl */
 
 /* Összegzés, ha minden mennyiség azonos mértékegységű szám (pl. g, ml, db) */
 function total(e){

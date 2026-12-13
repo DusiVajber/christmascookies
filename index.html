@@ -73,6 +73,84 @@ h1{font:600 clamp(32px,6vw,54px)/1.05 var(--head);letter-spacing:-.015em;margin:
 a:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
 footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);max-width:70ch}
 footer a{color:var(--link)}
+
+/* Kattintható kártyák */
+.post{position:relative;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.post:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.post h2 button{all:unset;cursor:pointer}
+.post h2 button::after{content:"";position:absolute;inset:0;border-radius:14px;z-index:1}
+.post h2 button:focus-visible::after{outline:3px solid var(--red);outline-offset:2px}
+.post .cta{margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:var(--red)}
+.post a{position:relative;z-index:2;margin-top:0;padding-top:2px}
+@media (prefers-reduced-motion:reduce){.post,.post:hover{transition:none;transform:none}}
+
+/* Párbeszédablakok */
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;margin:auto;border-radius:18px;background:var(--card);color:var(--ink);
+  width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(8,18,14,.6);backdrop-filter:blur(2px)}
+.dscroll{overflow:auto;overscroll-behavior:contain;flex:1}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font:600 22px/1 var(--body);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.x:focus-visible,dialog button:focus-visible,dialog input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* Recept ablak */
+.rhero{aspect-ratio:16/10;background:var(--tile);display:grid;place-items:center;overflow:hidden}
+.rhero img{width:100%;height:100%;object-fit:cover;display:block}
+.rhero svg{height:78%;width:auto;display:block}
+.rbody{padding:20px 24px 28px}
+.rbody h2{font:600 clamp(24px,4.5vw,32px)/1.1 var(--head);margin:0 0 6px;text-wrap:balance}
+.rdesc{margin:0 0 14px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.meta li{font-size:13px;background:var(--tile);border-radius:999px;padding:5px 12px}
+.rbody h3{font:600 19px/1.2 var(--head);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.rbody h4{font:600 13px/1.3 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ing li:last-child{border-bottom:0}
+.ing .q{display:inline-block;min-width:5.5em;font-weight:600}
+.ing .n{color:var(--mute)}
+.steps{margin:0;padding-left:1.4em}
+.steps li{margin:0 0 10px;padding-left:4px}
+.steps li::marker{font-weight:600;color:var(--red)}
+.tip{margin:20px 0 0;padding:12px 14px;border-left:4px solid var(--gold);background:var(--tile);border-radius:0 10px 10px 0;font-size:15px}
+.rsrc{display:inline-block;margin-top:16px;font-size:13px;color:var(--link)}
+
+/* Bevásárlólista gomb */
+.cartbtn{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:8px;padding:12px 16px 12px 14px;border:0;border-radius:999px;background:var(--red);color:#fff;
+  font:600 15px/1 var(--body);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.cartbtn svg{width:24px;height:24px}
+.cartbtn .badge{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#fff;color:var(--red);display:grid;place-items:center;font-size:13px}
+.cartbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (max-width:480px){.cartbtn .lbl{display:none}}
+.wrap{padding-bottom:max(96px,env(safe-area-inset-bottom,0px))}
+
+/* Bevásárlólista ablak */
+.chead{padding:22px 24px 14px;border-bottom:1px solid var(--line)}
+.chead h2{font:600 26px/1.1 var(--head);margin:0 50px 6px 0}
+.chead p{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.ctools{display:flex;gap:8px}
+.ctools input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.ctools button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.clist{list-style:none;margin:0;padding:6px 12px 20px}
+.citem{border-bottom:1px solid var(--line)}
+.crow{display:flex;align-items:center;gap:10px;padding:4px 0}
+.crow input{width:20px;height:20px;flex:none;accent-color:var(--pine);margin:0 2px 0 8px;cursor:pointer}
+.ctog{flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding:10px 8px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;border-radius:8px}
+.ctog:hover{background:var(--tile)}
+.ctog .nm{flex:1;min-width:0}
+.ctog .cnt{font-size:12px;color:var(--mute);background:var(--tile);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ctog .chev{transition:transform .15s;color:var(--mute)}
+.ctog[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.citem.done .nm{text-decoration:line-through;color:var(--mute)}
+.cuses{list-style:none;margin:0 0 10px 40px;padding:0 0 4px}
+.cuses li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:4px 0;font-size:14px}
+.cuses button{border:0;padding:0;background:none;color:var(--link);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.cuses .uq{color:var(--mute)}
+.csum{font-size:13px;color:var(--mute);margin:0 0 4px 40px}
+.cempty{padding:20px 12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -83,6 +161,33 @@ footer a{color:var(--link)}
   <main id="grid"></main>
   <footer>A fotók a <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commonsból</a> és a sobors.hu oldalról származnak. A szerzőt és a licencet a kártyán a „Fotó” linkre kattintva a forrásoldalon találod. A „Valódi fotók” linkes kártyák képeit mesterséges intelligencia készítette, ezek csak szemléltetnek, nem valódi sütik fotói.</footer>
 </div>
+
+<button type="button" class="cartbtn" id="cartbtn" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21.5 7H6.2"/></svg>
+  <span class="lbl">Bevásárlólista</span>
+  <span class="badge" id="cartcount" aria-label="hátralévő tétel">0</span>
+</button>
+
+<dialog id="recipe" aria-labelledby="rtitle">
+  <button type="button" class="x" data-close aria-label="Bezárás">×</button>
+  <div class="dscroll">
+    <div class="rhero"></div>
+    <div class="rbody"></div>
+  </div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="ctitle">
+  <button type="button" class="x" data-close aria-label="Bezárás">×</button>
+  <div class="chead">
+    <h2 id="ctitle">Bevásárlólista</h2>
+    <p id="csub"></p>
+    <div class="ctools">
+      <input type="search" id="cfilter" placeholder="Keresés a hozzávalók között…" aria-label="Keresés a hozzávalók között">
+      <button type="button" id="creset">Pipák törlése</button>
+    </div>
+  </div>
+  <div class="dscroll"><ul class="clist" id="clist"></ul></div>
+</dialog>
 
 <script>
 (function(){
@@ -230,14 +335,20 @@ function sourceUrl(p){
 }
 function searchUrl(c){return "https://www.google.com/search?tbm=isch&q="+encodeURIComponent(c[6]+" recipe");}
 
-var lights=document.getElementById("lights"),grid=document.getElementById("grid"),k;
+/* Receptek: {i, name, yield, time, ingredients:[{item, qty, note?, group?}], steps:[], tip} */
+var R=[{"i":0,"name":"Linzer","yield":"kb. 20 db (dupla keksz)","time":"40 perc + 1 óra hűtés + 12 perc sütés + összeállítás","ingredients":[{"item":"finomliszt","qty":"250 g","group":"Tészta"},{"item":"darált dió","qty":"100 g","group":"Tészta"},{"item":"porcukor","qty":"100 g","group":"Tészta"},{"item":"vaníliás cukor","qty":"8 g","group":"Tészta"},{"item":"só","qty":"1 csipet","group":"Tészta"},{"item":"citrom","qty":"1/2 db","note":"csak a reszelt héja","group":"Tészta"},{"item":"vaj","qty":"200 g","note":"hideg, kockára vágva","group":"Tészta"},{"item":"tojás","qty":"1 db","note":"csak a sárgája","group":"Tészta"},{"item":"málnalekvár","qty":"200 g","group":"Töltelék"},{"item":"porcukor","qty":"30 g","note":"a megszóráshoz","group":"A tetejére"}],"steps":["Keverd össze a lisztet, a darált diót, a porcukrot, a vaníliás cukrot, a sót és a citromhéjat egy tálban.","Add hozzá a hideg vajat és a tojássárgáját, majd morzsázd össze, és gyors mozdulatokkal gyúrd sima tésztává.","Csomagold fóliába a tésztát, és tedd hűtőbe 1 órára.","Melegítsd elő a sütőt 180 °C-ra (hőlégkeverésnél 170 °C-ra), és béleld ki a tepsit sütőpapírral.","Lisztezett deszkán nyújtsd a tésztát 3 mm vékonyra, szaggass ki kerek vagy csillag alakú kekszeket, és a kekszek felének a közepéből szaggass ki egy kis lyukat.","Told a tepsibe a kekszeket, és süsd 10-12 percig, amíg a széleik aranyszínűek lesznek; hagyd a tepsin kihűlni őket.","A lyuk nélküli kekszek aljára kenj vékonyan málnalekvárt, tedd rájuk a lyukas kekszeket, majd szórd meg őket porcukorral."],"tip":"A kekszeket csak teljesen kihűlve töltsd meg, és tálalás előtt szórd meg porcukorral, mert a lekvártól a cukor elolvadhat. Egy-két nap pihenés után a keksz még puhább és ízesebb lesz."},{"i":1,"name":"Lebkuchen","yield":"kb. 30 db","time":"30 perc + 1 óra pihentetés + 14 perc sütés + díszítés","ingredients":[{"item":"méz","qty":"150 g","group":"Tészta"},{"item":"barna cukor","qty":"100 g","group":"Tészta"},{"item":"vaj","qty":"50 g","group":"Tészta"},{"item":"tojás","qty":"2 db","group":"Tészta"},{"item":"finomliszt","qty":"250 g","group":"Tészta"},{"item":"darált mandula","qty":"100 g","group":"Tészta"},{"item":"darált mogyoró","qty":"100 g","group":"Tészta"},{"item":"mézeskalács fűszerkeverék","qty":"2 ek","group":"Tészta"},{"item":"kakaópor","qty":"1 ek","group":"Tészta"},{"item":"sütőpor","qty":"1 tk","group":"Tészta"},{"item":"kandírozott narancshéj","qty":"50 g","note":"apróra vágva","group":"Tészta"},{"item":"citrom","qty":"1 db","note":"reszelt héja és leve","group":"Tészta és máz"},{"item":"porcukor","qty":"150 g","group":"Máz"}],"steps":["Melegítsd össze kis lángon a mézet, a barna cukrot és a vajat, amíg a cukor felolvad; ezután hagyd langyosra hűlni.","Keverd össze a lisztet, a darált mandulát, a darált mogyorót, a fűszerkeveréket, a kakaót és a sütőport.","Verd fel a tojásokat a langyos mézes keverékkel, add hozzá a citromhéjat és a felaprított kandírozott narancshéjat.","Dolgozd a száraz hozzávalókat a folyékony keverékbe, amíg sűrű, ragacsos tésztát kapsz; fedd le, és hagyd állni 1 órát szobahőmérsékleten.","Melegítsd elő a sütőt 180 °C-ra (hőlégkeverésnél 170 °C-ra); a tésztából nedves kézzel formálj dió nagyságú golyókat, és nyomd lapra őket a sütőpapírral bélelt tepsin.","Süsd 12-14 percig; a kekszek ne színeződjenek meg túlságosan, hogy puhák maradjanak.","Keverd simára a porcukrot 2-3 ek citromlével, és kend a még langyos kekszekre; hagyd megszáradni a mázat."],"tip":"Zárt dobozban 2-3 nap alatt a lebkuchen még puhább és fűszeresebb lesz, ezért érdemes a karácsony előtt egy héttel megsütni."},{"i":2,"name":"Barnított vajas csokis keksz","yield":"kb. 22 db","time":"30 perc + 30 perc hűtés + 11 perc sütés","ingredients":[{"item":"vaj","qty":"170 g"},{"item":"barna cukor","qty":"150 g"},{"item":"kristálycukor","qty":"50 g"},{"item":"tojás","qty":"1 db"},{"item":"tojás","qty":"1 db","note":"csak a sárgája"},{"item":"vanília kivonat","qty":"2 tk"},{"item":"finomliszt","qty":"260 g"},{"item":"szódabikarbóna","qty":"1/2 tk"},{"item":"só","qty":"1 tk"},{"item":"étcsokoládé","qty":"200 g","note":"durvára vágva"},{"item":"tengeri sópehely","qty":"1 tk","note":"a tetejére"}],"steps":["Olvaszd fel a vajat egy világos aljú serpenyőben közepes lángon, és főzd, amíg aranybarna lesz és dió illatú; közben kevergesd. Öntsd egy tálba, és hagyd 15 percig hűlni.","Keverd el a hűlt barnított vajat a barna cukorral és a kristálycukorral, majd keverj bele egy egész tojást, a tojássárgáját és a vanília kivonatot.","Szórd hozzá a lisztet, a szódabikarbónát és a sót, és keverd össze éppen csak egynemű tésztává.","Add hozzá a felvágott étcsokoládét, majd fedd le a tésztát, és hűtsd 30 percig.","Melegítsd elő a sütőt 180 °C-ra (hőlégkeverésnél 170 °C-ra), és béleld ki a tepsit sütőpapírral.","Formálj a tésztából diónyi golyókat, és rakd őket nagy távolságra a tepsire; szórd meg őket tengeri sópehellyel.","Süsd 10-12 percig, amíg a szélük megbarnul, de a közepük még puha; hagyd 5 percig a tepsin, mielőtt rácsra teszed."],"tip":"A vaj barnítása közben a serpenyő alján leülepedő barna morzsákat is öntsd a tálba, mert azok adják a legtöbb ízt. A tészta hűtése a puha belsőhöz és a ropogós szélhez is fontos."},{"i":3,"name":"Snickerdoodle","yield":"kb. 30 db","time":"20 perc + 30 perc hűtés + 10 perc sütés","ingredients":[{"item":"vaj","qty":"170 g","note":"puha","group":"Tészta"},{"item":"kristálycukor","qty":"200 g","group":"Tészta"},{"item":"tojás","qty":"2 db","group":"Tészta"},{"item":"vanília kivonat","qty":"1 tk","group":"Tészta"},{"item":"finomliszt","qty":"300 g","group":"Tészta"},{"item":"borkősav","qty":"2 tk","group":"Tészta"},{"item":"szódabikarbóna","qty":"1 tk","group":"Tészta"},{"item":"só","qty":"1/4 tk","group":"Tészta"},{"item":"kristálycukor","qty":"50 g","group":"Fahéjas cukor"},{"item":"fahéj","qty":"2 tk","group":"Fahéjas cukor"}],"steps":["Keverd habosra a puha vajat a kristálycukorral, majd keverd bele egyenként a tojásokat és a vanília kivonatot.","Mérd össze a lisztet, a borkősavat, a szódabikarbónát és a sót, és add a vajas keverékhez; keverd éppen csak össze.","Fedd le a tésztát, és hűtsd 30 percig, hogy könnyebb legyen formázni.","Melegítsd elő a sütőt 190 °C-ra (hőlégkeverésnél 180 °C-ra), és béleld ki a tepsit sütőpapírral.","Keverd össze egy kis tálban az 50 g kristálycukrot a fahéjjal.","Formálj a tésztából diónyi golyókat, forgasd meg őket a fahéjas cukorban, és helyezd a tepsire 5 cm távolságra egymástól.","Süsd 9-10 percig; a közepük még legyen puha, ilyenkor húzd ki a sütőből, mert kihűlve még tovább szilárdulnak."],"tip":"A borkősav adja a snickerdoodle jellegzetes, enyhén savanykás ízét és puha textúráját, ezért ne hagyd ki. Ha a kekszek sütés közben kissé megrepednek és ráncosodnak, az így van jól."},{"i":4,"name":"Mogyoróvajas keksz csokival","yield":"kb. 24 db","time":"25 perc + 30 perc hűtés + 10 perc sütés","ingredients":[{"item":"vaj","qty":"80 g","note":"puha","group":"Tészta"},{"item":"mogyoróvaj","qty":"130 g","group":"Tészta"},{"item":"barna cukor","qty":"80 g","group":"Tészta"},{"item":"kristálycukor","qty":"80 g","note":"50 g a tésztába, 30 g a forgatáshoz","group":"Tészta"},{"item":"tojás","qty":"1 db","group":"Tészta"},{"item":"tej","qty":"1 ek","group":"Tészta"},{"item":"vanília kivonat","qty":"1 tk","group":"Tészta"},{"item":"finomliszt","qty":"190 g","group":"Tészta"},{"item":"szódabikarbóna","qty":"1/2 tk","group":"Tészta"},{"item":"só","qty":"1/4 tk","group":"Tészta"},{"item":"csokoládé praliné (kerek, csomagolt)","qty":"24 db","note":"kicsomagolva","group":"A tetejére"}],"steps":["Keverd habosra a puha vajat és a mogyoróvajat a barna cukorral és 50 g kristálycukorral.","Add hozzá a tojást, a tejet és a vanília kivonatot, és keverd simára.","Szitáld hozzá a lisztet, a szódabikarbónát és a sót, és keverd össze lágy tésztává; hűtsd 30 percig.","Melegítsd elő a sütőt 180 °C-ra (hőlégkeverésnél 170 °C-ra), és béleld ki a tepsit sütőpapírral. Közben csomagold ki a csokoládépralinékat.","Formálj a tésztából diónyi golyókat, forgasd meg őket a maradék 30 g kristálycukorban, és rakd a tepsire.","Süsd 9-10 percig, amíg a szélük éppen aranyszínű lesz.","Közvetlenül a sütőből kivéve nyomj a keksz közepébe egy-egy pralinét, hogy megolvadjon; ha a keksz megreped, az normális. Hagyd kihűlni a rácson."],"tip":"A csokoládé akkor lesz szép, ha azonnal a forró kekszbe nyomod, majd a kekszeket 20 percre hűvös helyre teszed, hogy a csoki újra megdermedjen. Kapható krémes, darabok nélküli mogyoróvajjal a legszebb a tészta."},{"i":5,"name":"Sós karamellás csokis keksz","yield":"kb. 20 db","time":"40 perc + 1 óra hűtés + 12 perc sütés","ingredients":[{"item":"kristálycukor","qty":"100 g","group":"Sós karamell"},{"item":"habtejszín","qty":"60 ml","note":"szobahőmérsékletű","group":"Sós karamell"},{"item":"vaj","qty":"20 g","group":"Sós karamell"},{"item":"tengeri sópehely","qty":"1/2 tk","group":"Sós karamell"},{"item":"vaj","qty":"170 g","note":"puha","group":"Tészta"},{"item":"barna cukor","qty":"150 g","group":"Tészta"},{"item":"kristálycukor","qty":"50 g","group":"Tészta"},{"item":"tojás","qty":"1 db","group":"Tészta"},{"item":"vanília kivonat","qty":"1 tk","group":"Tészta"},{"item":"finomliszt","qty":"250 g","group":"Tészta"},{"item":"szódabikarbóna","qty":"1/2 tk","group":"Tészta"},{"item":"só","qty":"1/2 tk","group":"Tészta"},{"item":"étcsokoládé","qty":"150 g","note":"durvára vágva","group":"Tészta"},{"item":"tengeri sópehely","qty":"1 tk","group":"A tetejére"}],"steps":["Karamellhez olvaszd meg a 100 g kristálycukrot száraz lábasban közepes lángon, amíg borostyánszínű lesz; ne keverd, csak időnként döntsd meg a lábast.","Vedd le a tűzről, és óvatosan, kevergetve add hozzá a tejszínt (felforr!), majd a vajat és a sópelyhet; öntsd tálkába, és hűtsd a hűtőben kb. 1 órát, amíg sűrű és vágható lesz.","Keverd habosra a puha vajat a barna cukorral és a kristálycukorral, majd keverd bele a tojást és a vanília kivonatot.","Add hozzá a lisztet, a szódabikarbónát és a sót, majd a felvágott étcsokoládét, és keverd össze.","Melegítsd elő a sütőt 180 °C-ra (hőlégkeverésnél 170 °C-ra); a tésztából formálj diónyi golyókat, nyomj mindegyikbe egy kis kanálnyi hideg karamellt, és zárd körbe a tésztával.","Helyezd a golyókat a sütőpapíros tepsire, szórd meg tengeri sópehellyel, és süsd 11-12 percig, amíg a szélük megbarnul.","Hagyd a kekszeket 10 percig a tepsin hűlni, mielőtt rácsra teszed, mert a karamell még nagyon forró."],"tip":"A karamellt érdemes a hűtőben kemény állagúra hűteni, így a sütés közben nem folyik ki a keksz oldalán. Ha nincs kedved karamellt főzni, a cukrozott sűrített tejből is készíthetsz sűrű dulce de lechét, de az hosszabb főzést igényel."},{"i":6,"name":"Brownie","yield":"kb. 16 db","time":"20 perc + 25 perc sütés + 1 óra hűtés","ingredients":[{"item":"étcsokoládé","qty":"200 g","note":"apróra vágva"},{"item":"vaj","qty":"150 g"},{"item":"tojás","qty":"3 db"},{"item":"kristálycukor","qty":"200 g"},{"item":"vanília kivonat","qty":"1 tk"},{"item":"finomliszt","qty":"80 g"},{"item":"kakaópor","qty":"30 g"},{"item":"só","qty":"1 csipet"}],"steps":["Melegítsd elő a sütőt 180 °C-ra (hőlégkeverésnél 170 °C-ra), és béleld ki sütőpapírral egy 20x20 cm-es tepsit.","Olvaszd meg a vajat és a csokoládét vízgőz felett vagy mikróban, majd hagyd langyosra hűlni.","Keverd habosra a tojásokat a cukorral és a vanília kivonattal legalább 3-4 percig, hogy vastag, világos krém legyen.","Told bele a langyos csokoládés masszát a tojáskrémbe, majd szitáld hozzá a lisztet, a kakaót és a sót.","Óvatosan forgasd össze, amíg egynemű lesz, de ne keverd túl.","Told a masszát a tepsibe, simítsd el, és told be a sütőbe 22-25 percre: a közepe maradjon kissé nyirkos, a teteje fényes és repedezett.","Hagyd teljesen kihűlni a tepsiben, lehetőleg 1 órát hűtőben pihentetve, majd vágd 16 darabra."],"tip":"Éles, meleg késsel vágd, minden szelet után töröld meg a pengét, így tiszta szeleteket kapsz. A sütés végén ne várd meg, hogy a fogpiszkáló teljesen száraz legyen, mert a brownie utána is tovább sül."},{"i":7,"name":"Sós karamellás brownie","yield":"kb. 16 db","time":"35 perc + 25 perc sütés + 2 óra hűtés","ingredients":[{"item":"étcsokoládé","qty":"200 g","note":"apróra vágva","group":"Brownie"},{"item":"vaj","qty":"150 g","group":"Brownie"},{"item":"tojás","qty":"3 db","group":"Brownie"},{"item":"kristálycukor","qty":"180 g","group":"Brownie"},{"item":"vanília kivonat","qty":"1 tk","group":"Brownie"},{"item":"finomliszt","qty":"80 g","group":"Brownie"},{"item":"kakaópor","qty":"30 g","group":"Brownie"},{"item":"kristálycukor","qty":"100 g","group":"Sós karamell"},{"item":"vaj","qty":"40 g","group":"Sós karamell"},{"item":"habtejszín","qty":"100 ml","note":"szobahőmérsékletű","group":"Sós karamell"},{"item":"tengeri sópehely","qty":"1 tk","group":"Sós karamell"},{"item":"tengeri sópehely","qty":"1 tk","group":"A tetejére"}],"steps":["Készítsd el a karamellt: a 100 g cukrot száraz, vastag aljú lábasban, kevergetés nélkül olvaszd aranybarnára.","Vedd le a tűzről, keverd bele a vajat, majd óvatosan, kevergetve add hozzá a tejszínt és a sópelyhet. Hagyd langyosra hűlni.","Melegítsd elő a sütőt 180 °C-ra, és béleld ki sütőpapírral a 20x20 cm-es tepsit.","Olvaszd meg a vajat és a csokoládét, hűtsd langyosra, majd keverd hozzá a habosra vert tojás-cukor-vanília krémet.","Szitáld bele a lisztet és a kakaót, forgasd össze, és told a masszát a tepsibe.","Kanalazd a karamell felét a tésztára, húzz át rajta egy késsel örvényszerűen, majd szórd meg sópehellyel.","Told be a sütőbe 25 percre, majd hagyd teljesen kihűlni, és tálalás előtt tedd 2 órára hűtőbe, majd szeleteld fel. Kínáld a maradék karamellel."],"tip":"A karamell cukrát ne keverd olvadás közben, csak időnként rázd meg a lábast, így nem kristályosodik ki. A tejszínnek melegnek vagy szobahőmérsékletűnek kell lennie, különben felforr és fröcsköl."},{"i":8,"name":"Milliomos shortbread","yield":"kb. 24 apró szelet","time":"30 perc + 25 perc sütés + 3 óra hűtés","ingredients":[{"item":"finomliszt","qty":"250 g","group":"Shortbread alap"},{"item":"vaj","qty":"175 g","note":"hideg, kockázva","group":"Shortbread alap"},{"item":"kristálycukor","qty":"75 g","group":"Shortbread alap"},{"item":"vaj","qty":"100 g","group":"Karamell"},{"item":"barna cukor","qty":"100 g","group":"Karamell"},{"item":"cukrozott sűrített tej","qty":"400 g","note":"1 doboz","group":"Karamell"},{"item":"étcsokoládé","qty":"200 g","note":"apróra vágva","group":"Csokibevonat"},{"item":"napraforgóolaj","qty":"1 tk","group":"Csokibevonat"}],"steps":["Melegítsd elő a sütőt 170 °C-ra, és béleld ki sütőpapírral egy 20x20 cm-es tepsit.","Morzsold el a hideg vajat a liszttel és a cukorral, majd gyúrd össze simára, és nyomkodd egyenletesen a tepsi aljába. Szúrd meg villával.","Süsd 20-25 percig, amíg aranybarna nem lesz, majd hagyd kihűlni.","Egy lábasban olvaszd meg a vajat a barna cukorral és a sűrített tejjel, és közepes lángon folyamatosan kevergetve főzd 8-10 percig, amíg sűrű, aranyszínű karamellt kapsz.","Öntsd a forró karamellt a kihűlt alapra, simítsd el, és hagyd kihűlni, majd tedd 1 órára hűtőbe.","Olvaszd meg a csokoládét az olajjal, és öntsd egyenletesen a megdermedt karamellre.","Hűtsd még legalább 2 órát, majd egy meleg késsel vágd apró, kb. 3x3 cm-es kockákra."],"tip":"A karamellt végig kevergesd, különben könnyen leég az aljára. A csokit ne vágd fel teljesen megkeményedve, hanem 10 perc szobahőmérsékleten állás után, így nem törik szét."},{"i":9,"name":"Florentiner","yield":"kb. 20 db","time":"25 perc + 12 perc sütés + 1 óra dermedés","ingredients":[{"item":"vaj","qty":"100 g","group":"Mandulás massza"},{"item":"kristálycukor","qty":"100 g","group":"Mandulás massza"},{"item":"méz","qty":"50 g","group":"Mandulás massza"},{"item":"habtejszín","qty":"100 ml","group":"Mandulás massza"},{"item":"mandulaszelet","qty":"150 g","group":"Mandulás massza"},{"item":"finomliszt","qty":"50 g","group":"Mandulás massza"},{"item":"kandírozott narancshéj","qty":"50 g","note":"apróra vágva","group":"Mandulás massza"},{"item":"étcsokoládé","qty":"150 g","note":"olvasztva","group":"Csokibevonat"}],"steps":["Melegítsd elő a sütőt 180 °C-ra (hőlégkeverésnél 170 °C-ra), és béleld ki két tepsit sütőpapírral.","Egy lábasban olvaszd össze a vajat, a cukrot, a mézet és a tejszínt, majd forrald fel, és főzd 2-3 percig kevergetve.","Vedd le a tűzről, keverd bele a mandulaszeletet, a lisztet és a kandírozott narancshéjat.","Kanalazz a masszából teáskanálnyi halmokat a tepsikre, egymástól legalább 6 cm-re, mert nagyon szétfolynak. Lapítsd őket vékonyra.","Süsd 10-12 percig, amíg szép aranybarna nem lesz. Hagyd 2 percig a tepsin dermedni, majd rácson hűtsd ki.","Kend meg a florentinerek hátoldalát olvasztott csokival, és hagyd megdermedni csokis felükkel felfelé.","Ha a csoki félig megkeményedett, húzz rá villával hullámmintát, majd hagyd teljesen megszilárdulni."],"tip":"Egyszerre egy tepsit süss, és szélüket szükség esetén egy kerek vágóval vagy kanállal formázd kerekre még melegen. Szárazon, légmentesen tárolva egy hétig is ropogósak maradnak."},{"i":10,"name":"Csokis repedezett keksz","yield":"kb. 24 db","time":"25 perc + 2 óra hűtés + 12 perc sütés","ingredients":[{"item":"étcsokoládé","qty":"120 g","note":"apróra vágva"},{"item":"vaj","qty":"60 g"},{"item":"tojás","qty":"2 db"},{"item":"barna cukor","qty":"150 g"},{"item":"vanília kivonat","qty":"1 tk"},{"item":"finomliszt","qty":"150 g"},{"item":"kakaópor","qty":"30 g"},{"item":"sütőpor","qty":"1 tk"},{"item":"só","qty":"1 csipet"},{"item":"porcukor","qty":"80 g","group":"A forgatáshoz"}],"steps":["Olvaszd meg a csokoládét a vajjal vízgőz felett, és hagyd langyosra hűlni.","Keverd habosra a tojásokat a barna cukorral és a vanília kivonattal, majd add hozzá a langyos csokoládés keveréket.","Keverd össze a lisztet, a kakaót, a sütőport és a sót, és forgasd a nedves masszához, amíg összeáll.","Fedd le a tálat, és tedd a hűtőbe legalább 2 órára, hogy a massza kézzel formázható legyen.","Melegítsd elő a sütőt 175 °C-ra, és béleld ki a tepsit sütőpapírral.","Formálj diónyi golyókat, és forgasd meg őket bőven porcukorban, hogy vastagon beborítsa őket.","Tedd a golyókat 4-5 cm távolságra a tepsire, és süsd 10-12 percig: a szélük megszilárdul, a közepük puha marad. Hagyd 5 percig a tepsin hűlni."],"tip":"Minél vastagabb a porcukorréteg, annál szebb, havas repedések jönnek létre. Ne süsd túl, mert a puha, brownie-szerű belsejük hűlés közben tovább szilárdul."},{"i":11,"name":"Kókuszcsók","yield":"kb. 24 db","time":"15 perc + 18 perc sütés","ingredients":[{"item":"tojás","qty":"3 db","note":"csak a fehérje"},{"item":"kristálycukor","qty":"150 g"},{"item":"kókuszreszelék","qty":"200 g"},{"item":"vanília kivonat","qty":"1 tk"},{"item":"só","qty":"1 csipet"}],"steps":["Melegítsd elő a sütőt 160 °C-ra (hőlégkeverésnél 150 °C-ra), és béleld ki a tepsit sütőpapírral.","Keverd össze a tojásfehérjéket a cukorral és a csipet sóval egy hőálló tálban.","Állítsd vízgőz fölé, és kevergesd 4-5 percig, amíg a cukor teljesen elolvad, és a massza kissé besűrűsödik.","Vedd le a tűzről, keverd hozzá a kókuszreszeléket és a vanília kivonatot, és hagyd 5 percig pihenni.","Nedves kézzel vagy két kanál segítségével formálj diónyi halmokat, és helyezd őket a tepsire.","Süsd 15-18 percig, amíg a teteje és a széle aranybarna lesz.","Hagyd a tepsin kihűlni, mert melegen még puhák, és könnyen széttörnek."],"tip":"A vízgőz feletti melegítés puhább, szaftosabb kókuszcsókot ad. A megmaradt tojássárgájából készíthetsz például sárgakrémet vagy omlós tésztát."},{"i":12,"name":"Lekváros keksz","yield":"kb. 28 db","time":"25 perc + 30 perc hűtés + 14 perc sütés","ingredients":[{"item":"finomliszt","qty":"250 g"},{"item":"vaj","qty":"150 g","note":"puha"},{"item":"porcukor","qty":"70 g"},{"item":"tojás","qty":"2 db","note":"csak a sárgája"},{"item":"vaníliás cukor","qty":"10 g"},{"item":"só","qty":"1 csipet"},{"item":"málnalekvár","qty":"120 g","note":"sűrű, csomómentesre keverve","group":"Töltelék"}],"steps":["A puha vajat a porcukorral és a vaníliás cukorral habosra keverjük, majd egyenként hozzáadjuk a tojássárgákat.","Beleszitáljuk a lisztet és a sót, és gyors mozdulatokkal sima tésztává gyúrjuk.","A tésztát fóliába csomagoljuk, és 30 percre hűtőbe tesszük.","A sütőt előmelegítjük 180 °C-ra (hőlégkeverésnél 160 °C-ra), két tepsit sütőpapírral bélelünk.","A tésztából diónyi golyókat formázunk, a tepsire tesszük őket, és hüvelykujjunkkal vagy egy kanál hátuljával mélyedést nyomunk beléjük.","A mélyedéseket megtöltjük a lekvárral.","12-14 percig sütjük, amíg a széle világos aranybarna lesz.","A kekszeket a tepsin hagyjuk teljesen kihűlni, mert melegen törékenyek."],"tip":"Ha a golyók széle repedezik nyomáskor, tartsd a tenyered között egy percig, hogy átmelegedjen a tészta. Kevés lekvárt tegyél, mert sütés közben kifolyhat."},{"i":13,"name":"Mentás csokis keksz","yield":"kb. 20 db","time":"25 perc + 30 perc hűtés + 11 perc sütés","ingredients":[{"item":"finomliszt","qty":"220 g"},{"item":"kakaópor","qty":"40 g"},{"item":"szódabikarbóna","qty":"1/2 tk"},{"item":"só","qty":"1/2 tk"},{"item":"vaj","qty":"150 g","note":"puha"},{"item":"barna cukor","qty":"120 g"},{"item":"kristálycukor","qty":"60 g"},{"item":"tojás","qty":"1 db"},{"item":"vanília kivonat","qty":"1 tk"},{"item":"borsmenta kivonat","qty":"1/2 tk"},{"item":"étcsokoládé","qty":"100 g","note":"apróra vágva"},{"item":"fehér csokoládé","qty":"120 g","note":"olvasztott","group":"A tetejére"},{"item":"cukorbot","qty":"3 db","note":"apróra összetörve","group":"A tetejére"}],"steps":["A lisztet, a kakaóport, a szódabikarbónát és a sót egy tálban összekeverjük.","A puha vajat a barna és a kristálycukorral világosra keverjük, majd hozzáadjuk a tojást, a vanília és a borsmenta kivonatot.","A lisztes keveréket beledolgozzuk, végül az apróra vágott étcsokoládét is.","A tésztát 30 percre hűtőbe tesszük, közben a sütőt 180 °C-ra (hőlégkeverésnél 160 °C-ra) melegítjük.","Evőkanálnyi adagokat golyózunk, sütőpapíros tepsire rakjuk őket, és kissé lenyomkodjuk.","10-11 percig sütjük; a közepük kissé puha maradhat, hűlés közben megszilárdul.","A teljesen kihűlt kekszek tetejére kanalazzuk az olvasztott fehér csokit, és azonnal megszórjuk az összetört cukorbottal.","Hagyjuk, hogy a máz megdermedjen, mielőtt dobozba tesszük."],"tip":"A cukorbotot zacskóban, sodrófával törd össze, és csak közvetlenül a szóráskor használd, mert a nedvesség miatt elolvad a fehér csokin."},{"i":14,"name":"Cukorbotos csavart keksz","yield":"kb. 30 db","time":"35 perc + 1 óra hűtés + 11 perc sütés","ingredients":[{"item":"finomliszt","qty":"300 g"},{"item":"sütőpor","qty":"1/2 tk"},{"item":"só","qty":"1 csipet"},{"item":"vaj","qty":"150 g","note":"puha"},{"item":"porcukor","qty":"100 g"},{"item":"tojás","qty":"1 db"},{"item":"vanília kivonat","qty":"2 tk"},{"item":"borsmenta kivonat","qty":"1/2 tk"},{"item":"piros ételfesték","qty":"1/2 tk","note":"gél, a tészta felébe"}],"steps":["A lisztet a sütőporral és a sóval összekeverjük.","A puha vajat a porcukorral habosra keverjük, hozzáadjuk a tojást, a vanília és a borsmenta kivonatot.","Beledolgozzuk a lisztes keveréket, és sima tésztát gyúrunk belőle.","A tésztát kettéosztjuk; az egyik felét kigyúrjuk a piros ételfestékkel, a másikat fehéren hagyjuk. Fóliába csomagolva 1 órára hűtőbe tesszük.","A sütőt 180 °C-ra (hőlégkeverésnél 160 °C-ra) előmelegítjük.","Mindkét színből kis darabokat csípünk, kb. 15 cm hosszú rudakká sodorjuk, majd egy piros és egy fehér rudat összesodrunk.","A csavart rudakat sétapálca alakúra hajlítjuk, és sütőpapíros tepsire tesszük.","10-11 percig sütjük, amíg az alja enyhén aranyszínű lesz, majd a tepsin hagyjuk kihűlni."],"tip":"Ha a tészta ragad a kezedhez, kevés porcukorral szórt deszkán dolgozz. A kekszek sütés közben kicsit szétterülnek, ezért hagyj közöttük helyet."},{"i":15,"name":"Citromos repedezett keksz","yield":"kb. 26 db","time":"20 perc + 1 óra hűtés + 12 perc sütés","ingredients":[{"item":"finomliszt","qty":"270 g"},{"item":"sütőpor","qty":"1 tk"},{"item":"só","qty":"1 csipet"},{"item":"vaj","qty":"100 g","note":"puha"},{"item":"kristálycukor","qty":"150 g"},{"item":"tojás","qty":"1 db"},{"item":"citrom","qty":"2 db","note":"reszelt héja és 3 ek leve"},{"item":"vanília kivonat","qty":"1 tk"},{"item":"porcukor","qty":"80 g","note":"a forgatáshoz"}],"steps":["A lisztet, a sütőport és a sót összekeverjük.","A puha vajat a kristálycukorral krémesre keverjük, majd hozzáadjuk a tojást, a vanília kivonatot, a citromhéjat és a citromlevet.","A lisztes keveréket kanállal beledolgozzuk, hogy puha, kissé ragadós tésztát kapjunk.","A tésztát lefedve 1 órára hűtőbe tesszük, hogy könnyen formázható legyen.","A sütőt 180 °C-ra (hőlégkeverésnél 160 °C-ra) előmelegítjük.","A tésztából diónyi golyókat formálunk, és bőven megforgatjuk a porcukorban, hogy vastagon befedje.","A golyókat sütőpapíros tepsire rakjuk, egymástól távol, és 11-12 percig sütjük, amíg a felületük megrepedezik, de az alja még világos.","Néhány percig a tepsin pihentetjük, majd rácson hagyjuk kihűlni."],"tip":"A porcukorba kétszer is megforgathatod a golyókat, így a repedések még látványosabbak lesznek. Ne told túl a sütést, hogy a keksz puha maradjon."},{"i":16,"name":"Red velvet keksz fehér csokival","yield":"kb. 20 db","time":"20 perc + 30 perc hűtés + 11 perc sütés","ingredients":[{"item":"finomliszt","qty":"250 g"},{"item":"kakaópor","qty":"1 ek"},{"item":"szódabikarbóna","qty":"1/2 tk"},{"item":"só","qty":"1/2 tk"},{"item":"vaj","qty":"115 g","note":"olvasztott, kissé lehűtve"},{"item":"barna cukor","qty":"150 g"},{"item":"tojás","qty":"1 db"},{"item":"vanília kivonat","qty":"1 tk"},{"item":"fehérborecet","qty":"1 tk"},{"item":"piros ételfesték","qty":"1 tk","note":"gél"},{"item":"fehér csokoládé","qty":"120 g","note":"durvára vágva"}],"steps":["A lisztet, a kakaóport, a szódabikarbónát és a sót egy tálban összekeverjük.","Egy másik tálban az olvasztott vajat a barna cukorral kikeverjük, hozzáadjuk a tojást, a vanília kivonatot, az ecetet és a piros ételfestéket, és egyenletes színű krémet keverünk belőle.","A lisztes keveréket hozzáadjuk, majd belekeverjük a fehér csokoládé darabok nagy részét.","A tésztát 30 percre hűtőbe tesszük, közben a sütőt 180 °C-ra (hőlégkeverésnél 160 °C-ra) előmelegítjük.","Evőkanálnyi golyókat formázunk, sütőpapíros tepsire rakjuk őket, és a tetejükre nyomkodjuk a megmaradt csokidarabokat.","10-11 percig sütjük, amíg a széle megszilárdul, a közepe még puha.","A kekszeket 5 percig a tepsin hagyjuk, majd rácson hűtjük ki."],"tip":"A gél állagú ételfesték erősebb színt ad, mint a folyékony. Ne süsd túl, mert a vörös szín megsötétedik és a keksz kiszárad."},{"i":17,"name":"Kekszes-krémes keksz","yield":"kb. 22 db","time":"20 perc + 30 perc hűtés + 12 perc sütés","ingredients":[{"item":"finomliszt","qty":"260 g"},{"item":"szódabikarbóna","qty":"1/2 tk"},{"item":"só","qty":"1/2 tk"},{"item":"vaj","qty":"140 g","note":"puha"},{"item":"kristálycukor","qty":"80 g"},{"item":"barna cukor","qty":"80 g"},{"item":"tojás","qty":"1 db"},{"item":"vanília kivonat","qty":"2 tk"},{"item":"tej","qty":"1 ek"},{"item":"kakaós szendvicskeksz (Oreo-típusú)","qty":"10 db","note":"durvára törve"}],"steps":["A lisztet a szódabikarbónával és a sóval összekeverjük.","A puha vajat a kétféle cukorral világosra, habosra keverjük, majd hozzáadjuk a tojást, a vanília kivonatot és a tejet.","Beledolgozzuk a lisztes keveréket, végül óvatosan belekeverjük a durvára tört kakaós kekszet, a töltelékkel együtt.","A tésztát 30 percre hűtőbe tesszük, a sütőt közben 180 °C-ra (hőlégkeverésnél 160 °C-ra) előmelegítjük.","Evőkanálnyi golyókat formázunk, sütőpapíros tepsire rakjuk, és a tetejükre nyomkodunk néhány kekszdarabot.","11-12 percig sütjük, amíg a széle aranybarna lesz, a közepe pedig még puha.","A tepsin 5 percig pihentetjük, majd rácson hagyjuk kihűlni."],"tip":"A kekszet ne aprítsd túl finomra, a nagyobb darabok ropogósak maradnak. Az Oreo-típusú kekszből tegyél félre pár darabot a díszítéshez."},{"i":18,"name":"Rumgolyó","yield":"kb. 30 db","time":"30 perc + 2 óra hűtés","ingredients":[{"item":"háztartási keksz","qty":"250 g"},{"item":"vaj","qty":"100 g","note":"olvasztott, kihűtött"},{"item":"porcukor","qty":"100 g"},{"item":"kakaópor","qty":"3 ek"},{"item":"darált dió","qty":"50 g"},{"item":"baracklekvár","qty":"2 ek","note":"simára keverve"},{"item":"rum","qty":"4 ek"},{"item":"kakaópor","qty":"3 ek","group":"A forgatáshoz"},{"item":"csokoládészórás","qty":"80 g","group":"A forgatáshoz"}],"steps":["A háztartási kekszet turmixgéppel vagy sodrófával, zacskóban finom morzsává aprítjuk.","A morzsát nagy tálban összekeverjük a porcukorral, a kakaóporral és a darált dióval.","Hozzáadjuk az olvasztott, kihűtött vajat, a baracklekvárt és a rumot, majd kézzel összegyúrjuk, amíg egynemű, formázható masszát kapunk.","Ha a massza túl száraz, adjunk hozzá még egy kevés rumot vagy lekvárt, ha túl ragacsos, egy kevés kekszmorzsát.","A masszát fóliával letakarva 30 percre hűtőbe tesszük, hogy könnyebben formázható legyen.","Diónyi golyókat gyúrunk belőle, majd felét kakaóporban, felét csokoládészórásban megforgatjuk.","A golyókat papírkapszlira vagy tálcára rakjuk, és legalább 2 órára a hűtőbe tesszük; szendvicsdobozban egy hétig eláll."],"tip":"Fogyasztás előtt 10 perccel vegyük ki a hűtőből, így a legízletesebb. A rum mennyiségét ízlés szerint változtathatjuk, gyerekeknek rumaromával is készülhet."},{"i":19,"name":"Fahéjas csiga keksz","yield":"kb. 30 db","time":"35 perc + 1 óra hűtés + 12 perc sütés","ingredients":[{"item":"finomliszt","qty":"300 g","group":"Tészta"},{"item":"vaj","qty":"150 g","note":"puha","group":"Tészta"},{"item":"porcukor","qty":"100 g","group":"Tészta"},{"item":"tojás","qty":"1 db","group":"Tészta"},{"item":"vaníliás cukor","qty":"1 csomag","group":"Tészta"},{"item":"sütőpor","qty":"1 tk","group":"Tészta"},{"item":"só","qty":"1 csipet","group":"Tészta"},{"item":"vaj","qty":"40 g","note":"olvasztott","group":"Töltelék"},{"item":"barna cukor","qty":"70 g","group":"Töltelék"},{"item":"fahéj","qty":"2 tk","group":"Töltelék"},{"item":"porcukor","qty":"100 g","group":"Máz"},{"item":"tej","qty":"1-2 ek","group":"Máz"}],"steps":["A puha vajat a porcukorral, a vaníliás cukorral és a csipet sóval habosra keverjük, majd beledolgozzuk a tojást.","Hozzáadjuk a sütőporral elkevert lisztet, és sima tésztává gyúrjuk; fóliába csomagolva 30 percre hűtőbe tesszük.","A barna cukrot elkeverjük a fahéjjal.","A tésztát lisztezett felületen kb. 3 mm vastag téglalapra nyújtjuk, megkenjük az olvasztott vajjal, és egyenletesen megszórjuk a fahéjas cukorral.","A tésztát a hosszabbik oldaláról szorosan feltekerjük, fóliába csomagoljuk, és még 30 percre a hűtőbe tesszük (vagy a fagyasztóba 15 percre).","A hengert kb. 1 cm vastag szeletekre vágjuk, és sütőpapíros tepsire rakjuk egymástól távolabb.","180 °C-ra (hőlégkeverésnél 170 °C-ra) előmelegített sütőben 11-13 percig sütjük, amíg a széle enyhén aranyszínű lesz.","A porcukrot a tejjel sűrű mázzá keverjük, és a kihűlt kekszekre csorgatjuk."],"tip":"A jól átfagyott tekercset sokkal könnyebb tisztán szeletelni; éles, vékony pengéjű késsel dolgozzunk, és minden vágás után tekerjük meg kicsit a hengert, hogy ne lapuljon."},{"i":20,"name":"S’mores szelet","yield":"kb. 16 szelet","time":"20 perc + 15 perc sütés + 2 óra hűtés","ingredients":[{"item":"teljes kiőrlésű keksz (graham)","qty":"200 g","note":"finomra morzsolva","group":"Alap"},{"item":"vaj","qty":"100 g","note":"olvasztott","group":"Alap"},{"item":"barna cukor","qty":"2 ek","group":"Alap"},{"item":"só","qty":"1 csipet","group":"Alap"},{"item":"tejcsokoládé","qty":"250 g","note":"darabolva","group":"Töltelék"},{"item":"habtejszín","qty":"100 ml","group":"Töltelék"},{"item":"mályvacukor","qty":"150 g","note":"mini vagy felvágott","group":"Teteje"},{"item":"teljes kiőrlésű keksz (graham)","qty":"3 db","note":"durvára tördelve","group":"Teteje"}],"steps":["A grahamkekszet finomra morzsoljuk, és összekeverjük a barna cukorral, a sóval és az olvasztott vajjal.","A morzsát 20x20 cm-es, sütőpapírral kibélelt tepsibe nyomkodjuk, egyenletesen, tömören.","180 °C-ra (hőlégkeverésnél 170 °C-ra) előmelegített sütőben 8-10 percig előpirítjuk az alapot, majd hagyjuk kicsit hűlni.","A tejszínt felforrósítjuk, ráöntjük a felaprított csokoládéra, 1 percig állni hagyjuk, majd simára keverjük.","A csokimasszát az alapra simítjuk, és legalább 1 órára a hűtőbe tesszük, amíg megszilárdul.","A csokoládéréteget kirakjuk mályvacukorral, megszórjuk a tördelt grahamkeksszel.","Grill fokozaton vagy 220 °C-on 1-2 percig pirítjuk, amíg a mályvacukor aranybarna lesz; közben ne hagyjuk magára, mert gyorsan ég.","Teljesen kihűtjük, és meleg késsel szeletekre vágjuk."],"tip":"A tiszta szeleteléshez a kést minden vágás előtt mártsuk forró vízbe, és töröljük szárazra. Ha van konyhai égető, a mályvacukrot azzal is megpiríthatjuk."},{"i":21,"name":"Speculoos","yield":"kb. 40 db","time":"30 perc + 2 óra pihentetés + 10 perc sütés","ingredients":[{"item":"finomliszt","qty":"300 g"},{"item":"vaj","qty":"150 g","note":"puha"},{"item":"barna cukor","qty":"150 g"},{"item":"tojás","qty":"1 db"},{"item":"méz","qty":"1 ek"},{"item":"szódabikarbóna","qty":"1/2 tk"},{"item":"fahéj","qty":"2 tk"},{"item":"gyömbér (őrölt)","qty":"1 tk"},{"item":"szegfűszeg (őrölt)","qty":"1/4 tk"},{"item":"szerecsendió","qty":"1/4 tk","note":"frissen reszelve"},{"item":"kardamom","qty":"1/4 tk"},{"item":"só","qty":"1/2 tk"}],"steps":["A puha vajat a barna cukorral és a mézzel krémesre keverjük, majd egyesével beledolgozzuk a tojást.","A lisztet elkeverjük a szódabikarbónával, a fűszerekkel és a sóval.","A száraz keveréket a vajas masszához adjuk, és sima tésztává gyúrjuk.","A tésztát két részre osztjuk, fóliába csomagoljuk, és legalább 2 órára (vagy egy éjszakára) a hűtőbe tesszük, hogy a fűszerek átjárják.","Lisztezett felületen 3-4 mm vastagra nyújtjuk, és kiszaggatjuk tetszés szerinti formákkal.","A kekszeket sütőpapíros tepsire rakjuk, és 180 °C-ra (hőlégkeverésnél 170 °C-ra) előmelegített sütőben 9-11 percig sütjük, amíg a széle megbarnul.","A tepsin 5 percig hagyjuk pihenni, majd rácson teljesen kihűtjük; légmentesen zárt dobozban hetekig ropogós marad."],"tip":"Minél vékonyabbra nyújtjuk, annál ropogósabb lesz. Ha a tészta nyújtás közben puhulni kezd, tegyük vissza 10 percre a hűtőbe."},{"i":22,"name":"Vaníliás kifli","yield":"kb. 40 db","time":"30 perc + 30 perc pihentetés + 12 perc sütés","ingredients":[{"item":"finomliszt","qty":"250 g","group":"Tészta"},{"item":"vaj","qty":"200 g","note":"hideg, kockázva","group":"Tészta"},{"item":"darált dió","qty":"100 g","group":"Tészta"},{"item":"porcukor","qty":"70 g","group":"Tészta"},{"item":"tojás","qty":"2 db","note":"csak a sárgája","group":"Tészta"},{"item":"só","qty":"1 csipet","group":"Tészta"},{"item":"porcukor","qty":"100 g","group":"A forgatáshoz"},{"item":"vaníliás cukor","qty":"3 csomag","group":"A forgatáshoz"}],"steps":["A lisztet összemorzsoljuk a hideg vajjal, majd hozzáadjuk a darált diót, a porcukrot és a csipet sót.","Beletesszük a tojássárgáját, és gyorsan, hűvös kézzel sima tésztává gyúrjuk; ne gyúrjuk túl.","A tésztát fóliába csomagoljuk, és 30 percre a hűtőbe tesszük.","A tésztából diónyi darabokat szakítunk, ujjnyi vastag rudacskákká sodorjuk, és patkó alakúra hajlítjuk, a végeit kicsit elvékonyítva.","A kifliket sütőpapíros tepsire rakjuk, és 180 °C-ra (hőlégkeverésnél 170 °C-ra) előmelegített sütőben 10-12 percig sütjük, amíg alul világos aranyszínűek lesznek, felül halványak maradnak.","A porcukrot elkeverjük a vaníliás cukorral, és a kifliket még melegen, óvatosan megforgatjuk benne.","Kihűlés után még egyszer a vaníliás porcukorba forgatjuk, légmentes dobozban tároljuk."],"tip":"A kifli törékeny, ezért a tepsiről csak 3-4 perc pihenés után szedjük le. A kétszeri forgatástól lesz szép vastagon porcukros."},{"i":23,"name":"Spritz","yield":"kb. 50 db","time":"20 perc + 12 perc sütés","ingredients":[{"item":"vaj","qty":"250 g","note":"szobahőmérsékletű"},{"item":"porcukor","qty":"150 g"},{"item":"tojás","qty":"1 db"},{"item":"vaníliás cukor","qty":"1 csomag"},{"item":"só","qty":"1 csipet"},{"item":"finomliszt","qty":"350 g"},{"item":"színes cukorgyöngy","qty":"3 ek","group":"A díszítéshez"}],"steps":["A puha vajat a porcukorral, a vaníliás cukorral és a sóval világosra és habosra keverjük.","Beleütjük a tojást, és alaposan elkeverjük.","Fokozatosan hozzáadjuk a lisztet, és puha, sima tésztát készítünk; ne hűtsük, mert akkor nehezen nyomható.","A tésztát keksznyomóba (spritzgép) töltjük, és hűtetlen, sütőpapír nélküli, zsírmentes tepsire nyomjuk a kívánt formákat egymástól kis távolságra.","A formákat színes cukorgyönggyel megszórjuk.","180 °C-ra (hőlégkeverésnél 170 °C-ra) előmelegített sütőben 10-12 percig sütjük, amíg a széle halványan aranyszínű lesz.","A kekszeket tepsin 2 percig hagyjuk pihenni, majd spatulával rácsra szedjük, és teljesen kihűtjük."],"tip":"Ha a tészta túl puha és ragad a gépben, tegyük 10 percre hűtőbe; ha túl kemény és nem nyomható, dolgozzuk át kézzel, hogy felmelegedjen. A sütőpapír helyett hideg, tiszta tepsire nyomva tapad meg a keksz."}];
+var byI={};R.forEach(function(r){byI[r.i]=r;});
+
+var lights=document.getElementById("lights"),grid=document.getElementById("grid"),k,cards=[];
 for(k=0;k<24;k++){lights.appendChild(document.createElement("span"));}
 
 D.forEach(function(c,i){
   var el=document.createElement("article");
   el.className="post";
-  el.innerHTML='<div class="tile"></div><div class="body"><h2>'+esc(c[0])+'</h2><p>'+esc(c[5])+'</p><a target="_blank" rel="noopener noreferrer"></a></div>';
+  el.innerHTML='<div class="tile"></div><div class="body"><h2><button type="button" class="open" aria-haspopup="dialog">'+esc(c[0])+'</button></h2><p>'+esc(c[5])+'</p><span class="cta" aria-hidden="true">Recept megnyitása →</span><a target="_blank" rel="noopener noreferrer"></a></div>';
   var tile=el.querySelector(".tile"),link=el.querySelector("a");
+  cards[i]={tile:tile,link:link};
+  el.querySelector(".open").addEventListener("click",function(){openRecipe(i);});
   function showArt(){
     tile.className="tile";
     tile.innerHTML=art(c,i);
@@ -263,6 +374,139 @@ D.forEach(function(c,i){
   }
   grid.appendChild(el);
 });
+
+/* ---------- Párbeszédablakok közös kezelése ---------- */
+var rd=document.getElementById("recipe"),cd=document.getElementById("cart");
+[rd,cd].forEach(function(d){
+  d.querySelector("[data-close]").addEventListener("click",function(){d.close();});
+  d.addEventListener("click",function(e){if(e.target===d)d.close();}); /* kattintás a háttérre */
+});
+function show(d){if(!d.open)d.showModal();}
+
+/* ---------- Recept ablak ---------- */
+function ingLine(x){
+  return '<li><span class="q">'+esc(x.qty)+'</span> '+esc(x.item)+(x.note?'<span class="n">, '+esc(x.note)+'</span>':'')+'</li>';
+}
+function openRecipe(i){
+  var c=D[i],r=byI[i],card=cards[i],hero=rd.querySelector(".rhero"),body=rd.querySelector(".rbody");
+  var img=card.tile.querySelector("img");
+  hero.innerHTML="";
+  if(img){
+    var im=new Image();
+    im.alt=c[0]+" fotó";im.referrerPolicy="no-referrer";im.decoding="async";
+    im.onerror=function(){hero.innerHTML=art(c,i);};
+    im.src=img.src;
+    hero.appendChild(im);
+  }else{
+    hero.innerHTML=art(c,i);
+  }
+  var h='<h2 id="rtitle">'+esc(c[0])+'</h2><p class="rdesc">'+esc(c[5])+'</p>';
+  if(!r){body.innerHTML=h+'<p>Ehhez a sütihez még nincs recept.</p>';show(rd);rd.querySelector(".dscroll").scrollTop=0;return;}
+  h+='<ul class="meta"><li><b>Mennyiség:</b> '+esc(r.yield)+'</li><li><b>Idő:</b> '+esc(r.time)+'</li></ul>';
+  h+='<h3>Hozzávalók</h3>';
+  var grp=null,open=false;
+  r.ingredients.forEach(function(x){
+    var g=x.group||"";
+    if(g!==grp||!open){
+      if(open)h+='</ul>';
+      if(g)h+='<h4>'+esc(g)+'</h4>';
+      h+='<ul class="ing">';open=true;grp=g;
+    }
+    h+=ingLine(x);
+  });
+  if(open)h+='</ul>';
+  h+='<h3>Elkészítés</h3><ol class="steps">'+r.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ol>';
+  if(r.tip)h+='<p class="tip"><b>Tipp:</b> '+esc(r.tip)+'</p>';
+  if(card.link.href)h+='<a class="rsrc" href="'+esc(card.link.href)+'" target="_blank" rel="noopener noreferrer">'+esc(card.link.textContent)+'</a>';
+  body.innerHTML=h;
+  show(rd);
+  rd.querySelector(".dscroll").scrollTop=0;
+}
+
+/* ---------- Bevásárlólista ---------- */
+var ING={};
+R.forEach(function(r){
+  r.ingredients.forEach(function(x){
+    var key=x.item.trim(),e=ING[key]||(ING[key]={name:key,byRecipe:{},order:[]});
+    if(!e.byRecipe[r.i]){e.byRecipe[r.i]=[];e.order.push(r.i);}
+    e.byRecipe[r.i].push(x);
+  });
+});
+var items=Object.keys(ING).map(function(k){return ING[k];})
+  .sort(function(a,b){return a.name.localeCompare(b.name,"hu");});
+
+/* Összegzés, ha minden mennyiség azonos mértékegységű szám (pl. g, ml, db) */
+function total(e){
+  var sum=0,unit=null,ok=true;
+  e.order.forEach(function(i){e.byRecipe[i].forEach(function(x){
+    var m=String(x.qty).trim().match(/^(\d+(?:[.,]\d+)?)\s*(g|kg|ml|dl|l|db)$/);
+    if(!m){ok=false;return;}
+    var v=parseFloat(m[1].replace(",",".")),u=m[2];
+    if(u==="kg"){v*=1000;u="g";} if(u==="dl"){v*=100;u="ml";} if(u==="l"){v*=1000;u="ml";}
+    if(unit&&unit!==u){ok=false;return;}
+    unit=u;sum+=v;
+  });});
+  if(!ok||!unit)return "";
+  if(unit==="g"&&sum>=1000)return (Math.round(sum/100)/10).toString().replace(".",",")+" kg";
+  if(unit==="ml"&&sum>=1000)return (Math.round(sum/100)/10).toString().replace(".",",")+" l";
+  return Math.round(sum)+" "+unit;
+}
+
+var STORE="karacsonyi-sutik-bevasarlas",checked={};
+try{checked=JSON.parse(localStorage.getItem(STORE))||{};}catch(e){checked={};}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(checked));}catch(e){}}
+
+var clist=document.getElementById("clist"),cfilter=document.getElementById("cfilter"),
+    ccount=document.getElementById("cartcount"),csub=document.getElementById("csub");
+
+function updateCount(){
+  var left=items.filter(function(e){return !checked[e.name];}).length;
+  ccount.textContent=left;
+  csub.textContent=items.length+" hozzávaló "+R.length+" recepthez · "+left+" még hiányzik. Koppints egy tételre, és megmutatja, melyik receptekhez kell.";
+}
+
+items.forEach(function(e,n){
+  var li=document.createElement("li"),id="cu"+n,tot=total(e);
+  li.className="citem"+(checked[e.name]?" done":"");
+  li.dataset.name=e.name.toLowerCase();
+  var uses=e.order.map(function(i){
+    var xs=e.byRecipe[i],q=xs.map(function(x){return x.qty+(x.note?" ("+x.note+")":"");}).join(" + ");
+    return '<li><button type="button" data-r="'+i+'">'+esc(D[i][0])+'</button><span class="uq">'+esc(q)+'</span></li>';
+  }).join("");
+  li.innerHTML='<div class="crow"><input type="checkbox" aria-label="Megvan: '+esc(e.name)+'"'+(checked[e.name]?" checked":"")+'>'
+    +'<button type="button" class="ctog" aria-expanded="false" aria-controls="'+id+'"><span class="nm">'+esc(e.name)+'</span>'
+    +'<span class="cnt">'+e.order.length+' recept</span><span class="chev" aria-hidden="true">›</span></button></div>'
+    +'<div id="'+id+'" hidden>'+(tot?'<p class="csum">Összesen kb. '+esc(tot)+'</p>':'')+'<ul class="cuses">'+uses+'</ul></div>';
+  var cb=li.querySelector("input"),tog=li.querySelector(".ctog"),panel=li.querySelector("#"+id);
+  cb.addEventListener("change",function(){
+    if(cb.checked)checked[e.name]=1;else delete checked[e.name];
+    li.classList.toggle("done",cb.checked);save();updateCount();
+  });
+  tog.addEventListener("click",function(){
+    var open=tog.getAttribute("aria-expanded")!=="true";
+    tog.setAttribute("aria-expanded",open);panel.hidden=!open;
+  });
+  panel.addEventListener("click",function(ev){
+    var b=ev.target.closest("button[data-r]");
+    if(b)openRecipe(+b.dataset.r); /* a recept a lista fölött nyílik meg */
+  });
+  clist.appendChild(li);
+});
+var empty=document.createElement("li");
+empty.className="cempty";empty.textContent="Nincs ilyen hozzávaló.";empty.hidden=true;clist.appendChild(empty);
+
+cfilter.addEventListener("input",function(){
+  var q=cfilter.value.trim().toLowerCase(),any=false;
+  clist.querySelectorAll(".citem").forEach(function(li){var m=li.dataset.name.indexOf(q)>=0;li.hidden=!m;if(m)any=true;});
+  empty.hidden=any;
+});
+document.getElementById("creset").addEventListener("click",function(){
+  checked={};save();
+  clist.querySelectorAll(".citem").forEach(function(li){li.classList.remove("done");li.querySelector("input").checked=false;});
+  updateCount();
+});
+document.getElementById("cartbtn").addEventListener("click",function(){show(cd);});
+updateCount();
 })();
 </script>
 </body>
